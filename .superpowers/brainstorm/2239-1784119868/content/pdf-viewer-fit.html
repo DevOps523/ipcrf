@@ -1,0 +1,50 @@
+<h2>How should a long-bond PDF open?</h2>
+<p class="subtitle">The file keeps its original page dimensions. Only the on-screen zoom changes.</p>
+
+<div class="cards">
+  <div class="card" data-choice="whole-page" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:340px;background:#e2e8f0;padding:16px;display:grid;grid-template-columns:1fr 95px;gap:10px;overflow:hidden">
+      <div style="background:#94a3b8;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:14px">
+        <div style="width:125px;height:285px;background:white;box-shadow:0 3px 10px #475569;padding:12px;overflow:hidden;color:#1e293b">
+          <div style="font-size:5px;text-align:center;font-weight:700;margin-bottom:8px">INDIVIDUAL PERFORMANCE COMMITMENT AND REVIEW</div>
+          <div style="height:1px;background:#334155;margin-bottom:7px"></div>
+          <div style="font-size:4px;line-height:1.8">Employee Name: Juan Dela Cruz<br>Position: Municipal Link<br>Area: Panglao</div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:1px;background:#64748b;margin-top:8px;font-size:3px">
+            <div style="background:white;padding:4px">Performance indicators and accomplishments</div><div style="background:white;padding:4px">Target</div><div style="background:white;padding:4px">Rating</div>
+            <div style="background:white;padding:4px">Detailed performance content</div><div style="background:white;padding:4px">100%</div><div style="background:white;padding:4px">4.50000</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:6px;padding:10px;font-size:9px"><strong>Review Actions</strong><hr>Approve<br><br>Reject<br><br>Metadata</div>
+    </div>
+    <div class="card-body">
+      <h3>A. Fit whole page</h3>
+      <p>The entire long page is visible, but text becomes too small. Not recommended.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="fit-width" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:340px;background:#e2e8f0;padding:16px;display:grid;grid-template-columns:1fr 95px;gap:10px;overflow:hidden">
+      <div style="background:#94a3b8;border-radius:6px;overflow:hidden;padding:14px 20px 0">
+        <div style="width:100%;min-height:520px;background:white;box-shadow:0 3px 10px #475569;padding:20px;color:#1e293b;box-sizing:border-box">
+          <div style="font-size:10px;text-align:center;font-weight:700;margin-bottom:12px">INDIVIDUAL PERFORMANCE COMMITMENT AND REVIEW</div>
+          <div style="height:1px;background:#334155;margin-bottom:10px"></div>
+          <div style="font-size:8px;line-height:1.7">Employee Name: Juan Dela Cruz<br>Position: Municipal Link &nbsp; • &nbsp; Area: Panglao</div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:1px;background:#64748b;margin-top:10px;font-size:7px">
+            <div style="background:white;padding:7px">Performance indicators and accomplishments</div><div style="background:white;padding:7px">Target</div><div style="background:white;padding:7px">Rating</div>
+            <div style="background:white;padding:7px">Detailed performance content remains readable</div><div style="background:white;padding:7px">100%</div><div style="background:white;padding:7px">4.50000</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:6px;padding:10px;font-size:9px"><strong>Review Actions</strong><hr>Approve<br><br>Reject<br><br>Metadata</div>
+    </div>
+    <div class="card-body">
+      <h3>B. Fit to width — recommended</h3>
+      <p>Readable width fills the PDF panel; scroll down for the longer page. Zoom and full-screen remain available.</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:18px;padding:14px;border-left:4px solid #2563eb;background:#eff6ff;border-radius:8px">
+  <strong>Recommended behavior:</strong> open every PDF at Fit to Width. Long-bond height scrolls vertically. A full-screen button temporarily hides Review Actions for maximum reading space.
+</div>

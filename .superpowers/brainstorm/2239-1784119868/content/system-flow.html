@@ -1,0 +1,74 @@
+<h2>IPCRF System — Master MVP Flow</h2>
+<p class="subtitle">Phase 1 is the secure cloud foundation. Every later feature uses the same API, D1 records, and R2 files.</p>
+
+<div class="mockup">
+  <div class="mockup-header">End-to-end architecture</div>
+  <div class="mockup-body" style="padding:24px">
+    <div style="display:grid;grid-template-columns:1fr 70px 1.15fr 70px 1fr;gap:12px;align-items:center;text-align:center">
+      <div style="display:grid;gap:12px">
+        <div style="border:2px solid #4285f4;border-radius:12px;padding:16px;background:#f4f8ff">
+          <div class="label">Public</div>
+          <h3 style="margin:4px 0">Google Apps Script</h3>
+          <p>Worker portal<br>ID lookup + PDF submission</p>
+        </div>
+        <div style="border:2px solid #334155;border-radius:12px;padding:16px;background:#f8fafc">
+          <div class="label">Private</div>
+          <h3 style="margin:4px 0">Local Admin Apps</h3>
+          <p>PC 1 key &nbsp;•&nbsp; PC 2 key<br>Users + submissions + review</p>
+        </div>
+      </div>
+
+      <div style="font-size:30px;color:#64748b">→</div>
+
+      <div style="border:3px solid #f48120;border-radius:16px;padding:22px;background:#fff8f1;box-shadow:0 8px 24px rgba(244,129,32,.12)">
+        <div class="label">Phase 1 — Security boundary</div>
+        <h3 style="margin:6px 0">Cloudflare Worker API</h3>
+        <p style="margin-bottom:12px">Validates every request and controls all access</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:13px">
+          <div style="background:white;border-radius:8px;padding:9px">✓ Device keys</div>
+          <div style="background:white;border-radius:8px;padding:9px">✓ Input rules</div>
+          <div style="background:white;border-radius:8px;padding:9px">✓ Status workflow</div>
+          <div style="background:white;border-radius:8px;padding:9px">✓ Audit metadata</div>
+        </div>
+      </div>
+
+      <div style="font-size:30px;color:#64748b">→</div>
+
+      <div style="display:grid;gap:12px">
+        <div style="border:2px solid #2563eb;border-radius:12px;padding:16px;background:#eff6ff">
+          <h3 style="margin:0 0 4px">D1 Database</h3>
+          <p>Users, submissions, status,<br>rejection reason, device keys</p>
+        </div>
+        <div style="border:2px solid #7c3aed;border-radius:12px;padding:16px;background:#f5f3ff">
+          <h3 style="margin:0 0 4px">R2 Object Storage</h3>
+          <p>Original PDF bytes<br>private object keys</p>
+        </div>
+        <div style="border:2px solid #dc2626;border-radius:12px;padding:16px;background:#fef2f2">
+          <h3 style="margin:0 0 4px">Gmail SMTP</h3>
+          <p>Rejection notification<br>sent from the API</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <div class="label">Delivery sequence</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px">
+    <div style="border-left:4px solid #f48120;padding:12px;background:#fff8f1;border-radius:8px"><strong>1. Foundation</strong><br><span style="font-size:13px">Worker API, D1, R2, device keys</span></div>
+    <div style="border-left:4px solid #4285f4;padding:12px;background:#f4f8ff;border-radius:8px"><strong>2. Identity</strong><br><span style="font-size:13px">Manage Users + ID autofill</span></div>
+    <div style="border-left:4px solid #7c3aed;padding:12px;background:#f5f3ff;border-radius:8px"><strong>3. Submission</strong><br><span style="font-size:13px">Validated PDF upload + tables</span></div>
+    <div style="border-left:4px solid #dc2626;padding:12px;background:#fef2f2;border-radius:8px"><strong>4. Review</strong><br><span style="font-size:13px">View, edit, reject, notify</span></div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="flow-approved" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>This master flow is correct</h3><p>Continue refining requirements and Phase 1.</p></div>
+  </div>
+  <div class="option" data-choice="flow-change" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>I want to change the flow</h3><p>Select this, then describe the change in the terminal.</p></div>
+  </div>
+</div>

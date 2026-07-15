@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bohol Cluster 1 IPCRF - Ratings</title>
+  <!-- Google Fonts for official typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #0f2b5c;
+      /* Deep Navy Blue */
+      --primary-hover: #081a3d;
+      /* Darker Navy */
+      --secondary-color: #cfa054;
+      /* Warm Gold */
+      --secondary-hover: #b3853b;
+      /* Darker Gold */
+      --background-color: #f7f9fc;
+      /* Off-white background */
+      --card-background: #ffffff;
+      --text-main: #2b3a4a;
+      /* Dark Slate */
+      --text-muted: #64748b;
+      /* Cool Grey */
+      --border-color: #e2e8f0;
+      --error-color: #ef4444;
+      /* Crimson Red */
+      --success-color: #10b981;
+      /* Emerald Green */
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(15, 43, 92, 0.08), 0 2px 4px -1px rgba(15, 43, 92, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(15, 43, 92, 0.1), 0 4px 6px -2px rgba(15, 43, 92, 0.05);
+      --radius: 8px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: radial-gradient(rgba(15, 43, 92, 0.03) 1px, transparent 0), radial-gradient(rgba(15, 43, 92, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      max-width: 800px;
+      width: 100%;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .portal-card {
+      background-color: var(--card-background);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .portal-card-header {
+      background: linear-gradient(135deg, rgba(15, 43, 92, 0.02) 0%, rgba(15, 43, 92, 0) 100%);
+      padding: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .portal-card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .portal-card-header p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 2rem;
+      row-gap: 0.25rem;
+    }
+
+    .form-group-full {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+      .form-group-full {
+        grid-column: span 1;
+      }
+    }
+
+    /* Form Styles */
+    form {
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.75rem;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--text-main);
+      background-color: #ffffff;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(15, 43, 92, 0.15);
+    }
+
+    /* Validation States */
+    .input-invalid {
+      border-color: var(--error-color) !important;
+    }
+
+    .input-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+    }
+
+    .validation-error {
+      color: var(--error-color);
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      transform: translateY(-2px);
+      opacity: 0;
+      transition: var(--transition);
+      position: absolute;
+    }
+
+    .validation-error.visible {
+      transform: translateY(0);
+      opacity: 1;
+      position: relative;
+    }
+
+    /* Dropdown Styling */
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23475569' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+      background-position: right 0.75rem center;
+      background-repeat: no-repeat;
+      background-size: 1.25rem;
+      padding-right: 2.5rem;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      background-color: rgba(247, 249, 252, 0.6);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--primary-color);
+      background-color: rgba(15, 43, 92, 0.02);
+    }
+
+    .upload-icon {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary-color);
+    }
+
+    .upload-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .upload-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .file-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .selected-file-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(15, 43, 92, 0.05);
+      border: 1px solid rgba(15, 43, 92, 0.1);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .file-details {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+
+    .pdf-file-icon {
+      color: var(--error-color);
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .file-size {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .clear-file-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.25rem;
+      padding: 0.25rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .clear-file-btn:hover {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--error-color);
+    }
+
+    /* Submit Button */
+    .submit-container {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-submit {
+      width: auto;
+      min-width: 280px;
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.9rem 2rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--secondary-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      background-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+
+    /* Overlay Loaders / Dialogs */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(15, 43, 92, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .dialog-card {
+      background-color: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 480px;
+      text-align: center;
+      transform: scale(0.95);
+      transition: var(--transition);
+    }
+
+    .overlay.visible .dialog-card {
+      transform: scale(1);
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(207, 160, 84, 0.2);
+      border-left-color: var(--secondary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem auto;
+      border: 2px solid var(--success-color);
+    }
+
+    .dialog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+    }
+
+    .dialog-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tracking-badge {
+      background-color: var(--background-color);
+      border: 1px solid var(--border-color);
+      font-family: monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      display: inline-block;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-close-dialog {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-close-dialog:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Animations */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+
+      form {
+        padding: 1.5rem;
+      }
+
+      main {
+        margin: 1.5rem auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- Main Portal Card -->
+  <main>
+    <div class="portal-card">
+      <div class="portal-card-header">
+        <h3>IPCR Rating Submission</h3>
+        <p>Please enter your score exactly as calculated on your IPCR evaluation form and upload the corresponding
+          signed PDF document.</p>
+      </div>
+
+      <form id="ipcrForm" novalidate>
+        <div class="form-grid">
+          <!-- ID Number -->
+          <div class="form-group">
+            <label for="employeeId">ID Number</label>
+            <input type="text" id="employeeId" placeholder="Enter your ID Number" required>
+            <div class="validation-error" id="employeeIdError">Please enter your ID number.</div>
+          </div>
+
+          <!-- Position -->
+          <div class="form-group">
+            <label for="position">Position</label>
+            <select id="position" required>
+              <option value="" disabled selected>-- Select Position --</option>
+              <option value="ML">ML (Municipal Link)</option>
+              <option value="SWA">SWA (Social Welfare Assistant)</option>
+              <option value="MRB">MRB (Municipal Roving Bookkeeper)</option>
+            </select>
+            <div class="validation-error" id="positionError">Please select your position.</div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter Surname, First Name, Middle Initial" required
+              autocomplete="name">
+            <div class="validation-error" id="fullNameError">Please enter your full name.</div>
+          </div>
+
+          <!-- Area of Assignment -->
+          <div class="form-group">
+            <label for="area">Area of Assignment</label>
+            <select id="area" required>
+              <option value="" disabled selected>-- Select Municipality --</option>
+              <option value="ALBURQUERQUE">ALBURQUERQUE</option>
+              <option value="ALICIA">ALICIA</option>
+              <option value="ANDA">ANDA</option>
+              <option value="BACLAYON">BACLAYON</option>
+              <option value="BATUAN">BATUAN</option>
+              <option value="BIEN UNIDO">BIEN UNIDO</option>
+              <option value="BILAR">BILAR</option>
+              <option value="CANDIJAY">CANDIJAY</option>
+              <option value="DAUIS">DAUIS</option>
+              <option value="DIMIAO">DIMIAO</option>
+              <option value="DUERO">DUERO</option>
+              <option value="GARCIA HERNANDEZ">GARCIA HERNANDEZ</option>
+              <option value="GUINDULMAN">GUINDULMAN</option>
+              <option value="JAGNA">JAGNA</option>
+              <option value="LILA">LILA</option>
+              <option value="LOAY">LOAY</option>
+              <option value="LOBOC">LOBOC</option>
+              <option value="MABINI">MABINI</option>
+              <option value="PANGLAO">PANGLAO</option>
+              <option value="PILAR">PILAR</option>
+              <option value="PRES. CARLOS P. GARCIA">PRES. CARLOS P. GARCIA</option>
+              <option value="SAN MIGUEL">SAN MIGUEL</option>
+              <option value="SIERRA BULLONES">SIERRA BULLONES</option>
+              <option value="UBAY">UBAY</option>
+              <option value="VALENCIA">VALENCIA</option>
+            </select>
+            <div class="validation-error" id="areaError">Please select your assignment area.</div>
+          </div>
+
+          <!-- Gmail Address -->
+          <div class="form-group">
+            <label for="email">Gmail Address</label>
+            <input type="email" id="email" placeholder="username@gmail.com" required
+              autocomplete="email">
+            <div class="validation-error" id="emailError">Please enter a valid Gmail address (e.g., username@gmail.com).</div>
+          </div>
+
+          <!-- IPCR Score -->
+          <div class="form-group">
+            <label for="score">IPCR Rating Score</label>
+            <input type="text" id="score" placeholder="e.g., 4.35643 or 1.00000" required>
+            <div class="validation-error" id="scoreError">Must be a number from 1.00000 to 5.00000 with exactly 5 decimal
+              places.</div>
+          </div>
+
+          <!-- PDF Upload Zone -->
+          <div class="form-group form-group-full">
+            <label>IPCR PDF Attachment</label>
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon">📄</div>
+              <div class="upload-text">Drag and drop your IPCR PDF here</div>
+              <div class="upload-subtext">or click to browse from device (Max 10MB)</div>
+              <input type="file" id="fileInput" class="file-input" accept=".pdf" required>
+            </div>
+            <div class="validation-error" id="fileInputError">Please upload your signed IPCR PDF document.</div>
+
+          <!-- Selected File Badge -->
+          <div class="selected-file-badge" id="fileBadge">
+            <div class="file-details">
+              <span class="pdf-file-icon">PDF</span>
+              <div>
+                <div class="file-name" id="fileNameText">document.pdf</div>
+                <div class="file-size" id="fileSizeText">2.4 MB</div>
+              </div>
+            </div>
+            <button type="button" class="clear-file-btn" id="clearFileBtn" aria-label="Remove file">×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="submit-container">
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span>Submit IPCRF Rating</span>
+        </button>
+      </div>
+    </form>
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="overlay" id="loadingOverlay">
+    <div class="dialog-card">
+      <div class="spinner"></div>
+      <h4 class="dialog-title">Uploading Submission</h4>
+      <p class="dialog-text">Please wait while your document and scores are securely submitted to the administrative
+        portal.</p>
+    </div>
+  </div>
+
+  <!-- Success Dialog -->
+  <div class="overlay" id="successOverlay">
+    <div class="dialog-card">
+      <div class="success-icon">✓</div>
+      <h4 class="dialog-title">Submission Successful</h4>
+      <p class="dialog-text">Your IPCRF rating record has been saved. Please copy or note down your ID for
+        future reference:</p>
+      <div class="tracking-badge" id="trackingIdText">6</div>
+      <div>
+        <button type="button" class="btn-close-dialog" id="closeSuccessBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Elements
+    const form = document.getElementById('ipcrForm');
+    const employeeIdInput = document.getElementById('employeeId');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const positionInput = document.getElementById('position');
+    const areaInput = document.getElementById('area');
+    const scoreInput = document.getElementById('score');
+    const fileInput = document.getElementById('fileInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const fileBadge = document.getElementById('fileBadge');
+    const fileNameText = document.getElementById('fileNameText');
+    const fileSizeText = document.getElementById('fileSizeText');
+    const clearFileBtn = document.getElementById('clearFileBtn');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const successOverlay = document.getElementById('successOverlay');
+    const trackingIdText = document.getElementById('trackingIdText');
+    const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+
+    // State Variables
+    let selectedFileBase64 = null;
+    let selectedFileType = null;
+    let selectedFileName = null;
+
+    // RegEx validation for score: A decimal between 1.00000 and 5.00000 with exactly 5 decimal places
+    // Must match: 1.00000 to 5.00000. Examples: 1.34567 (Valid), 4.00000 (Valid), 5.00000 (Valid), 5.00001 (Invalid), 0.99999 (Invalid), 4.34 (Invalid)
+    function validateScore(val) {
+      const regex = /^[1-5]\.\d{5}$/;
+      if (!regex.test(val)) return false;
+      const num = parseFloat(val);
+      return num >= 1.0 && num <= 5.0;
+    }
+
+    function validateEmail(val) {
+      const regex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      return regex.test(val.trim());
+    }
+
+    // Individual field validation
+    function validateField(inputEl, errorEl, validatorFn) {
+      const isValid = validatorFn(inputEl.value);
+      if (isValid) {
+        inputEl.classList.remove('input-invalid');
+        errorEl.classList.remove('visible');
+      } else {
+        inputEl.classList.add('input-invalid');
+        errorEl.classList.add('visible');
+      }
+      return isValid;
+    }
+
+    // Setup input listeners for real-time validation
+    employeeIdInput.addEventListener('input', () => {
+      validateField(employeeIdInput, document.getElementById('employeeIdError'), val => val.trim().length > 0);
+    });
+
+    fullNameInput.addEventListener('input', () => {
+      validateField(fullNameInput, document.getElementById('fullNameError'), val => val.trim().length > 0);
+    });
+
+    emailInput.addEventListener('input', () => {
+      validateField(emailInput, document.getElementById('emailError'), validateEmail);
+    });
+
+    positionInput.addEventListener('change', () => {
+      validateField(positionInput, document.getElementById('positionError'), val => val !== '');
+    });
+
+    areaInput.addEventListener('change', () => {
+      validateField(areaInput, document.getElementById('areaError'), val => val !== '');
+    });
+
+    scoreInput.addEventListener('input', () => {
+      validateField(scoreInput, document.getElementById('scoreError'), validateScore);
+    });
+
+    // File Upload handling
+    function handleFile(file) {
+      if (!file) return;
+
+      const fileError = document.getElementById('fileInputError');
+
+      if (file.type !== 'application/pdf') {
+        fileInput.value = '';
+        fileError.textContent = 'Only PDF documents are accepted.';
+        fileError.classList.add('visible');
+        clearFile();
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) { // 10MB limit
+        fileInput.value = '';
+        fileError.textContent = 'File exceeds the maximum size limit of 10MB.';
+        fileError.classList.add('visible');
+        clearFile();
+        return;
+      }
+
+      fileError.classList.remove('visible');
+
+      // Update badge display
+      selectedFileName = file.name;
+      selectedFileType = file.type;
+      fileNameText.textContent = file.name;
+      fileSizeText.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+      uploadZone.style.display = 'none';
+      fileBadge.style.display = 'flex';
+
+      // Read file as base64 string
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        selectedFileBase64 = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFile() {
+      fileInput.value = '';
+      selectedFileBase64 = null;
+      selectedFileType = null;
+      selectedFileName = null;
+      fileBadge.style.display = 'none';
+      uploadZone.style.display = 'block';
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      handleFile(e.target.files[0]);
+    });
+
+    clearFileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clearFile();
+    });
+
+    // Drag and drop event listeners
+    ['dragenter', 'dragover'].forEach(eventName => {
+      uploadZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadZone.classList.add('dragover');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      uploadZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadZone.classList.remove('dragover');
+      }, false);
+    });
+
+    uploadZone.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      if (files.length > 0) {
+        fileInput.files = files; // Assign files to inputs
+        handleFile(files[0]);
+      }
+    });
+
+    // Validate entire form before submission
+    function isFormValid() {
+      const isIdOk = validateField(employeeIdInput, document.getElementById('employeeIdError'), val => val.trim().length > 0);
+      const isNameOk = validateField(fullNameInput, document.getElementById('fullNameError'), val => val.trim().length > 0);
+      const isEmailOk = validateField(emailInput, document.getElementById('emailError'), validateEmail);
+      const isPosOk = validateField(positionInput, document.getElementById('positionError'), val => val !== '');
+      const isAreaOk = validateField(areaInput, document.getElementById('areaError'), val => val !== '');
+      const isScoreOk = validateField(scoreInput, document.getElementById('scoreError'), validateScore);
+
+      const fileError = document.getElementById('fileInputError');
+      const isFileOk = selectedFileBase64 !== null;
+
+      if (!isFileOk) {
+        fileError.textContent = 'Please upload your signed IPCR PDF document.';
+        fileError.classList.add('visible');
+      } else {
+        fileError.classList.remove('visible');
+      }
+
+      return isIdOk && isNameOk && isEmailOk && isPosOk && isAreaOk && isScoreOk && isFileOk;
+    }
+
+    // Submit Action
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!isFormValid()) {
+        // Find first invalid input and focus it
+        const firstInvalid = document.querySelector('.input-invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // Show loader overlay
+      loadingOverlay.classList.add('visible');
+      submitBtn.disabled = true;
+
+      // Prep request data
+      const data = {
+        employeeId: employeeIdInput.value.trim(),
+        fullName: fullNameInput.value.trim(),
+        email: emailInput.value.trim(),
+        position: positionInput.value,
+        area: areaInput.value,
+        score: scoreInput.value,
+        fileData: selectedFileBase64,
+        fileName: selectedFileName,
+        fileType: selectedFileType
+      };
+
+      // Call Google Apps Script backend
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(onSubmissionSuccess)
+          .withFailureHandler(onSubmissionFailure)
+          .processSubmission(data);
+      } else {
+        // Fallback simulation for local/testing environment
+        setTimeout(() => {
+          onSubmissionSuccess({
+            success: true,
+            id: Math.floor(7 + Math.random() * 50).toString(),
+            message: 'Local mockup success'
+          });
+        }, 1500);
+      }
+    });
+
+    function onSubmissionSuccess(result) {
+      loadingOverlay.classList.remove('visible');
+      submitBtn.disabled = false;
+
+      if (result.success) {
+        trackingIdText.textContent = result.id || result.trackingId;
+        successOverlay.classList.add('visible');
+        form.reset();
+        clearFile();
+      } else {
+        alert('Server processing error: ' + result.message);
+      }
+    }
+
+    function onSubmissionFailure(error) {
+      loadingOverlay.classList.remove('visible');
+      submitBtn.disabled = false;
+      alert('Network or server failure: ' + error.message);
+    }
+
+    closeSuccessBtn.addEventListener('click', () => {
+      successOverlay.classList.remove('visible');
+    });
+  </script>
+</body>
+
+</html>
