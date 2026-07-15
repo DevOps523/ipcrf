@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-15
 
-**Status:** Approved design, awaiting written-spec review
+**Status:** Approved
 
 **Projects:** worker-portal, admin-dashboard, cloudflare-api, local signing companion
 
